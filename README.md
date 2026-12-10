@@ -4,8 +4,6 @@
 
 **A native, frameless TI-84 Plus style graphing calculator for Windows, written in Rust.**
 
-No browser, no webview, no window chrome. The calculator body *is* the window.
-
 <img src="docs/screenshots/home.png" width="300" alt="GX-84 Plus home screen">
 &nbsp;&nbsp;
 <img src="docs/screenshots/graph.png" width="300" alt="GX-84 Plus graphing two functions">
