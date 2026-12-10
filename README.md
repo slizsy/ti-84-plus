@@ -124,13 +124,8 @@ src/
   value.rs     value types and TI number formatting
   lcd.rs       96×64 framebuffer, lcdfont.rs pixel fonts
   state.rs     persistent calculator memory
-web/           the original HTML/JS version (run web/launch.bat)
 tests/         expression test cases
 ```
-
-## Web version
-
-The [`web/`](web) folder holds the first version of the calculator, written in plain HTML, CSS and JavaScript on a canvas. It has the same feature set. `launch.bat` opens it as a small app window in Edge, Brave or Chrome, or you can just open `index.html`.
 
 ## Not implemented (yet)
 
