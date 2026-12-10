@@ -1,12 +1,12 @@
 <div align="center">
 
-# GX-84 Plus
+# TI-84 Plus
 
 **A native, frameless TI-84 Plus style graphing calculator for Windows, written in Rust.**
 
-<img src="docs/screenshots/home.png" width="300" alt="GX-84 Plus home screen">
+<img src="docs/screenshots/home.png" width="300" alt="TI-84 Plus home screen">
 &nbsp;&nbsp;
-<img src="docs/screenshots/graph.png" width="300" alt="GX-84 Plus graphing two functions">
+<img src="docs/screenshots/graph.png" width="300" alt="TI-84 Plus graphing two functions">
 
 </div>
 
@@ -81,12 +81,12 @@ You need Windows 10 or 11, a recent stable [Rust](https://rustup.rs) toolchain (
 git clone https://github.com/slizsy/ti-84-plus.git
 cd ti-84-plus
 cargo build --release
-.\target\release\gx84.exe
+.\target\release\ti84.exe
 ```
 
 The build embeds Arial, Georgia and Segoe UI Symbol straight from `C:\Windows\Fonts`, so none of those fonts are shipped in the repo.
 
-Memory is stored in `%APPDATA%\GX84\memory.json`. Set `GX84_STATE` to use a different file.
+Memory is stored in `%APPDATA%\TI84\memory.json`. Set `TI84_STATE` to use a different file.
 
 ## Testing
 
@@ -100,9 +100,9 @@ The binary also has a headless mode that drives the calculator with key presses 
 
 ```powershell
 # full calculator render after typing 2+3 ENTER
-gx84.exe --shot out.png --keys "2,add,3,enter"
+ti84.exe --shot out.png --keys "2,add,3,enter"
 # just the LCD, plus a text dump of the home screen and state
-gx84.exe --shot lcd.png --lcd --txt state.txt --keys "y=,xt,sq,graph"
+ti84.exe --shot lcd.png --lcd --txt state.txt --keys "y=,xt,sq,graph"
 ```
 
 Key ids follow the faceplate: `y= window zoom trace graph 2nd mode del alpha xt stat math apps prgm vars clear inv sin cos tan pow sq comma lp rp div log ln sto on add sub mul dot neg enter up down left right` and the digits. `tok:X` sends a raw token (`_` stands for a space).
@@ -133,7 +133,7 @@ Complex numbers, parametric/polar/sequence graphing modes, STAT TESTS, the Finan
 
 ## Disclaimer
 
-This is an independent hobby project. It is not affiliated with, endorsed by, or sponsored by Texas Instruments. "TI-84 Plus" is a trademark of Texas Instruments and is used here only to describe the calculator this project is styled after. No TI ROM, OS code, or artwork is included.
+This is an independent hobby project. It is not affiliated with, endorsed by, or sponsored by Texas Instruments. "TI-84 Plus" is a trademark of Texas Instruments; this is a fan-made recreation and uses the name only to identify the calculator it recreates. No TI ROM, OS code, or artwork is included.
 
 ## License
 

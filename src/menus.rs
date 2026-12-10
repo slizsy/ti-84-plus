@@ -137,7 +137,7 @@ impl Calc {
                 let (y, mo, d, h, mi, s) = civil(secs + off);
                 self.show(Screen::Output(Box::new(OutputScr { lines: vec!["CLOCK".into(), "".into(), format!("{y}/{mo:02}/{d:02}"), format!("{h:02}:{mi:02}:{s:02}")], top: 0 })));
             }
-            Action::About => self.show(Screen::Output(Box::new(OutputScr { lines: vec!["GX-84 Plus".into(), "Native Ed. 1.0".into(), "".into(), "Graphing calc".into(), "written in Rust".into(), "".into(), "Ctrl+wheel=size".into(), "Right-click=menu".into()], top: 0 }))),
+            Action::About => self.show(Screen::Output(Box::new(OutputScr { lines: vec!["TI-84 Plus".into(), "Native Ed. 1.0".into(), "".into(), "Graphing calc".into(), "written in Rust".into(), "".into(), "Ctrl+wheel=size".into(), "Right-click=menu".into()], top: 0 }))),
             Action::ClearEntries => { self.st.entries.clear(); self.show(Screen::Home); self.home.print_right("Done"); }
             Action::ResetNo => self.show(Screen::Home),
             Action::ResetYes => {

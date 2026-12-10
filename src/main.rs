@@ -1,5 +1,5 @@
 #![windows_subsystem = "windows"]
-//! GX-84 Plus: native frameless graphing calculator (Win32 layered window).
+//! TI-84 Plus: native frameless graphing calculator (Win32 layered window).
 mod calc;
 mod graph;
 mod home;
@@ -391,7 +391,7 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
     }
 }
 
-/// headless test mode: gx84 --shot out.png [--h 900] [--keys "2,add,3,enter"] [--fresh]
+/// headless test mode: ti84 --shot out.png [--h 900] [--keys "2,add,3,enter"] [--fresh]
 fn shot(args: &[String]) {
     let get = |k: &str| args.iter().position(|a| a == k).and_then(|i| args.get(i + 1)).cloned();
     let out = get("--shot").unwrap();
@@ -457,7 +457,7 @@ fn main() {
     unsafe {
         SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
         let hinst = GetModuleHandleW(null());
-        let cls = w("GX84Native");
+        let cls = w("TI84Native");
         let wc = WNDCLASSEXW {
             cbSize: std::mem::size_of::<WNDCLASSEXW>() as u32,
             style: CS_DBLCLKS,
@@ -485,7 +485,7 @@ fn main() {
         if x < vx - skin.w as i32 / 2 || x > vx + vw - 60 || y < vy - 20 || y > vy + vh - 60 { x = wa.right - skin.w as i32 - 40; y = wa.top + 20; }
         let topmost = calc.st.topmost;
         let ex = WS_EX_LAYERED | WS_EX_APPWINDOW | if topmost { WS_EX_TOPMOST } else { 0 };
-        let hwnd = CreateWindowExW(ex, cls.as_ptr(), w("GX-84 Plus").as_ptr(), WS_POPUP | WS_MINIMIZEBOX | WS_SYSMENU,
+        let hwnd = CreateWindowExW(ex, cls.as_ptr(), w("TI-84 Plus").as_ptr(), WS_POPUP | WS_MINIMIZEBOX | WS_SYSMENU,
             x, y, skin.w as i32, h as i32, null_mut(), null_mut(), hinst, null());
         if hwnd.is_null() { return; }
         for (size, which) in [(64u32, ICON_BIG), (32, ICON_SMALL)] {

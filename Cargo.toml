@@ -1,5 +1,5 @@
 [package]
-name = "gx84"
+name = "ti84"
 version = "0.1.0"
 edition = "2024"
 description = "A native, frameless TI-84 Plus style graphing calculator for Windows"

@@ -98,9 +98,16 @@ impl Default for State {
 }
 
 pub fn state_path() -> std::path::PathBuf {
-    if let Ok(p) = std::env::var("GX84_STATE") { return p.into(); }
+    if let Ok(p) = std::env::var("TI84_STATE") { return p.into(); }
     let base = std::env::var("APPDATA").map(std::path::PathBuf::from).unwrap_or_else(|_| std::env::temp_dir());
-    base.join("GX84").join("memory.json")
+    let p = base.join("TI84").join("memory.json");
+    // one-time migration from the old GX84 folder
+    let old = base.join("GX84").join("memory.json");
+    if !p.exists() && old.exists() {
+        let _ = std::fs::create_dir_all(p.parent().unwrap());
+        let _ = std::fs::copy(&old, &p);
+    }
+    p
 }
 impl State {
     pub fn load() -> State {

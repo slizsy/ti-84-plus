@@ -6,17 +6,17 @@ $root = Split-Path $PSScriptRoot -Parent
 Push-Location $root
 try {
     cargo build --quiet
-    $tmp = Join-Path $env:TEMP "gx84-tests"
+    $tmp = Join-Path $env:TEMP "ti84-tests"
     New-Item -ItemType Directory -Force $tmp | Out-Null
-    $env:GX84_STATE = Join-Path $tmp "state.json"
-    Remove-Item $env:GX84_STATE -ErrorAction SilentlyContinue
+    $env:TI84_STATE = Join-Path $tmp "state.json"
+    Remove-Item $env:TI84_STATE -ErrorAction SilentlyContinue
 
     $utf8 = New-Object System.Text.UTF8Encoding $false
     $cases = [IO.File]::ReadAllLines((Join-Path $root "tests\cases.tsv"), $utf8)
     $inputs = foreach ($c in $cases) { $c.Split("`t")[0] }
     [IO.File]::WriteAllLines("$tmp\in.txt", [string[]]$inputs, $utf8)
 
-    $exe = Join-Path $root "target\debug\gx84.exe"
+    $exe = Join-Path $root "target\debug\ti84.exe"
     Start-Process -FilePath $exe -Wait -ArgumentList "--shot", "$tmp\x.png", "--eval", "$tmp\in.txt", "--evalout", "$tmp\out.txt"
     $results = [IO.File]::ReadAllLines("$tmp\out.txt", $utf8)
 

@@ -172,7 +172,7 @@ impl Skin {
         pm.stroke_path(&fp, &solid(rgba(70, 72, 76, 200)), &Stroke { width: 0.8, ..Default::default() }, t, None);
 
         // title
-        self.text(pm, f, "GX-84 Plus", 15.5, UW / 2.0, 28.0, hex(0x3a3b3e), Align::C, 2);
+        self.text(pm, f, "TI-84 Plus", 15.5, UW / 2.0, 28.0, hex(0x3a3b3e), Align::C, 2);
         self.text(pm, f, "GRAPHING CALCULATOR", 6.2, UW / 2.0, 41.0, hex(0x55575b), Align::C, 0);
 
         // LCD bezel + glass
